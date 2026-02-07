@@ -1,0 +1,38 @@
+resources:
+  jobs:
+    incremental_snapshot_job:
+      name: incremental_snapshot_job
+
+      schedule:
+        quartz_cron_expression: "0 0/30 * * * ?"
+        timezone_id: 'America/New_York'
+        pause_status: UNPAUSED
+
+      #email_notifications:
+      #  on_failure:
+      #    - your_email@example.com
+
+      tasks:
+        - task_key: get_weather_station_observations
+          environment_key: default
+          spark_python_task:
+            python_file: ../scripts/weather_readings.py
+        - task_key: snapshot_observations
+          depends_on:
+            - task_key: get_weather_station_observations
+          environment_key: default
+          dbt_task:
+            project_directory: ../
+            # The default schema, catalog, etc. are defined in ../dbt_profiles/profiles.yml
+            profiles_directory: dbt_profiles/
+            commands:
+              # The dbt commands to run (see also the dev/prod profiles in dbt_profiles/profiles.yml)
+              - 'dbt deps --target=${bundle.target}'
+              - 'dbt build --target=${bundle.target}'
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - dbt-databricks>=1.8.0,<2.0.0

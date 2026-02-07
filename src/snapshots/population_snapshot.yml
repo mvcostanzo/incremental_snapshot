@@ -1,0 +1,13 @@
+version: 2
+snapshots:
+  - name: city_population
+    relation: ref('latest_population')
+    config:
+      database: intermediate
+      schema: population
+      alias: us_city_population
+      unique_key: [city]
+      strategy: timestamp
+      updated_at: record_timestamp
+      dbt_valid_to_current: to_date('9999-12-31')
+      enabled: false

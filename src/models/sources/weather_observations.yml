@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: weather
+    tables:
+      - name: observations
+        columns:
+          - name: observation_time
+            data_type: string
+          - name: station
+            data_type: string
+          - name: temperature
+            data_type: bigint

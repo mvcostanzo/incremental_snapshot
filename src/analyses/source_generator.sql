@@ -1,0 +1,1 @@
+{{ codegen.generate_source(schema_name='weather', database_name='staging', table_names=['observations'], generate_columns='True') }}

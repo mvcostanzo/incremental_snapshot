@@ -1,0 +1,12 @@
+version: 2
+snapshots:
+  - name: weather_station_temperature
+    relation: ref('latest_observation')
+    config:
+      database: intermediate
+      schema: weather
+      alias: station_observations
+      unique_key: [station]
+      strategy: timestamp
+      updated_at: observation_ts
+      dbt_valid_to_current: to_timestamp('9999-12-31')
