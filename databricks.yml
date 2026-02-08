@@ -9,6 +9,10 @@ include:
   - resources/*.yml
   - resources/*/*.yml
 
+variables:
+  weather_stations:
+    description: The NWS Weather Stations to get observations from
+
 # Deployment targets.
 # The default schema, catalog, etc. for dbt are defined in dbt_profiles/profiles.yml
 targets:
@@ -21,6 +25,8 @@ targets:
     default: true
     workspace:
       host: https://dbc-04ade744-d5cf.cloud.databricks.com
+    variables:
+      weather_stations: '["KRDU", "KAGC", "KDCA", "KMKE"]'
 
   prod:
     mode: production

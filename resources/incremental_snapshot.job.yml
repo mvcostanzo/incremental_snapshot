@@ -17,6 +17,9 @@ resources:
           environment_key: default
           spark_python_task:
             python_file: ../scripts/weather_readings.py
+            parameters:
+              - "--weather_stations"
+              - ${var.weather_stations}
         - task_key: snapshot_observations
           depends_on:
             - task_key: get_weather_station_observations

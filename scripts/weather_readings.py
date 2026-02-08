@@ -1,12 +1,21 @@
-import requests as r
+import argparse
 import json
+import requests as r
 from databricks.connect import DatabricksSession
 
 spark = DatabricksSession.builder.getOrCreate()
 
 sess = r.Session()
-stations =['KRDU', 'KAGC', 'KMKE', 'KDCA']
-for stationId in stations:
+#stations ='KRDU', 'KAGC', 'KMKE', 'KDCA'
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    '--weather_stations',
+    type = str,
+    required=True
+)
+args = parser.parse_args()
+for stationId in json.loads(args.weather_stations):
+    print(stationId)
     api_params = {
         "require_qc": "false"
     }
